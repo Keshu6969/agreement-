@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>One Last Thing ❤️</title>
+
+
+<!-- Google Fonts -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+
+<style>
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+
+    body {
+
+        min-height: 100vh;
+
+        font-family: "Poppins", sans-serif;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 20px;
+
+        color: #493640;
+
+        background:
+            radial-gradient(
+                circle at 10% 10%,
+                #ffdce9,
+                transparent 32%
+            ),
+            radial-gradient(
+                circle at 90% 90%,
+                #ded8ff,
+                transparent 32%
+            ),
+            linear-gradient(
+                135deg,
+                #fff7fa,
+                #f7f4ff
+            );
+
+        overflow: hidden;
+
+        transition: opacity 0.8s ease;
+    }
+
+
+    body.fadeOut {
+        opacity: 0;
+    }
+
+
+    /* =========================
+       FLOATING HEARTS
+    ========================== */
+
+    .heart {
+
+        position: fixed;
+
+        bottom: -50px;
+
+        font-size: 24px;
+
+        opacity: 0;
+
+        pointer-events: none;
+
+        animation: floatUp 8s linear infinite;
+    }
+
+
+    .heart:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+    }
+
+    .heart:nth-child(2) {
+        left: 30%;
+        animation-delay: 2.5s;
+    }
+
+    .heart:nth-child(3) {
+        right: 30%;
+        animation-delay: 4s;
+    }
+
+    .heart:nth-child(4) {
+        right: 10%;
+        animation-delay: 1.5s;
+    }
+
+
+    @keyframes floatUp {
+
+        0% {
+            transform:
+                translateY(0)
+                rotate(0deg);
+
+            opacity: 0;
+        }
+
+        15% {
+            opacity: 0.35;
+        }
+
+        100% {
+
+            transform:
+                translateY(-110vh)
+                rotate(25deg);
+
+            opacity: 0;
+        }
+    }
+
+
+    /* =========================
+       MAIN CARD
+    ========================== */
+
+    .container {
+
+        width: 100%;
+
+        max-width: 650px;
+
+        position: relative;
+
+        z-index: 2;
+    }
+
+
+    .card {
+
+        background:
+            rgba(255, 255, 255, 0.91);
+
+        backdrop-filter: blur(16px);
+
+        -webkit-backdrop-filter: blur(16px);
+
+        border:
+            1px solid
+            rgba(255, 255, 255, 0.85);
+
+        border-radius: 30px;
+
+        padding: 45px 35px;
+
+        text-align: center;
+
+        box-shadow:
+            0 25px 70px
+            rgba(90, 50, 70, 0.15);
+
+        animation:
+            appear 0.8s ease;
+    }
+
+
+    @keyframes appear {
+
+        from {
+
+            opacity: 0;
+
+            transform:
+                translateY(30px)
+                scale(0.96);
+        }
+
+        to {
+
+            opacity: 1;
+
+            transform:
+                translateY(0)
+                scale(1);
+        }
+    }
+
+
+    /* =========================
+       CONTENT
+    ========================== */
+
+    .emoji {
+
+        font-size: 55px;
+
+        margin-bottom: 10px;
+
+        animation:
+            heartbeat 2s infinite;
+    }
+
+
+    @keyframes heartbeat {
+
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        10% {
+            transform: scale(1.08);
+        }
+
+        20% {
+            transform: scale(1);
+        }
+    }
+
+
+    h1 {
+
+        font-family:
+            "DM Serif Display",
+            serif;
+
+        font-size:
+            clamp(38px, 9vw, 55px);
+
+        color: #d74776;
+
+        margin-bottom: 8px;
+    }
+
+
+    .hello {
+
+        font-size: 17px;
+
+        color: #765866;
+
+        margin-bottom: 25px;
+    }
+
+
+    .message {
+
+        font-size: 15px;
+
+        line-height: 1.9;
+
+        color: #59434c;
+
+        margin-bottom: 25px;
+    }
+
+
+    /* =========================
+       QUOTE
+    ========================== */
+
+    .quote {
+
+        background:
+            linear-gradient(
+                135deg,
+                #fff0f5,
+                #f4f0ff
+            );
+
+        border-radius: 20px;
+
+        padding: 22px 20px;
+
+        margin: 25px 0;
+
+        color: #704c5b;
+
+        font-size: 15px;
+
+        line-height: 1.8;
+
+        font-style: italic;
+    }
+
+
+    .quote strong {
+
+        display: block;
+
+        margin-top: 10px;
+
+        font-style: normal;
+
+        color: #d74776;
+
+        font-size: 13px;
+    }
+
+
+    /* =========================
+       FRIEND NOTE
+    ========================== */
+
+    .friendNote {
+
+        margin-top: 25px;
+
+        padding-top: 23px;
+
+        border-top:
+            1px dashed #e5b6c6;
+
+        color: #755663;
+
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+
+
+    .signature {
+
+        margin-top: 15px;
+
+        font-family:
+            "DM Serif Display",
+            serif;
+
+        font-size: 26px;
+
+        color: #bd466d;
+    }
+
+
+    /* =========================
+       BUTTON
+    ========================== */
+
+    .button {
+
+        display: inline-block;
+
+        margin-top: 25px;
+
+        padding: 15px 28px;
+
+        border: none;
+
+        border-radius: 16px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #e84d7b,
+                #c92f61
+            );
+
+        color: white;
+
+        font-family:
+            "Poppins",
+            sans-serif;
+
+        font-size: 15px;
+
+        font-weight: 600;
+
+        text-decoration: none;
+
+        cursor: pointer;
+
+        box-shadow:
+            0 12px 25px
+            rgba(201, 47, 97, 0.25);
+
+        transition: 0.25s ease;
+    }
+
+
+    .button:hover {
+
+        transform:
+            translateY(-3px);
+
+        box-shadow:
+            0 17px 30px
+            rgba(201, 47, 97, 0.32);
+    }
+
+
+    .footer {
+
+        margin-top: 18px;
+
+        color: #a38a95;
+
+        font-size: 11px;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================== */
+
+    @media (max-width: 520px) {
+
+        body {
+            padding: 12px;
+        }
+
+        .card {
+
+            padding:
+                32px 20px;
+
+            border-radius: 23px;
+        }
+
+        .message {
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+        .quote {
+
+            font-size: 14px;
+        }
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- Floating decorations -->
+
+<div class="heart">❤️</div>
+<div class="heart">💗</div>
+<div class="heart">✨</div>
+<div class="heart">💕</div>
+
+
+<div class="container">
+
+    <div class="card">
+
+
+        <div class="emoji">
+            🌸
+        </div>
+
+
+        <h1>
+            One Last Thing
+        </h1>
+
+
+        <p
+            class="hello"
+            id="helloText"
+        >
+            Hey 
+        </p>
+
+
+        <p class="message">
+
+            You don't have to forget someone
+            in one day.
+
+            <br><br>
+
+            You don't have to pretend that
+            everything is okay.
+
+            <br><br>
+
+            Just don't forget yourself.
+
+        </p>
+
+
+        <div class="quote">
+
+            "Some chapters are meant to end,
+            not because they were meaningless,
+            but because something better is
+            waiting to be written."
+
+        
+
+        </div>
+
+
+        <p class="message">
+
+            So from today...
+
+            <br>
+
+            More smiles 😊
+
+            <br>
+
+            Less overthinking 🧠
+
+            <br>
+
+            More laughter 😂
+
+            <br>
+
+            And absolutely no crying
+            over someone who isn't permanent
+            in your life. ✨
+
+        </p>
+
+
+        <div class="friendNote">
+
+            I'm not here to tell you what to feel.
+
+            <br>
+
+            I'm just your friend reminding you
+            that you deserve to be happy,
+            peaceful and yourself.
+
+            <div class="signature">
+                Keshav 🤝
+            </div>
+
+        </div>
+
+
+        <a
+            href="index.html"
+            class="button"
+        >
+            Start Over ❤️
+        </a>
+
+
+      
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* =========================
+       GET NAME FROM PG8
+    ========================== */
+
+    const savedName =
+        localStorage.getItem(
+            "girlName"
+        );
+
+
+    const helloText =
+        document.getElementById(
+            "helloText"
+        );
+
+
+    if (savedName) {
+
+        helloText.textContent =
+            "Hey " +
+            savedName +
+            " ❤️";
+
+    }
+
+
+</script>
+```
+
+</body>
+
+</html>

@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Vaishnavi's Happiness Agreement 💗</title>
+
+
+<!-- Google Fonts -->
+
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+>
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+
+<!-- EmailJS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+></script>
+
+
+<style>
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+
+    body {
+
+        min-height: 100vh;
+
+        font-family:
+            "Poppins",
+            sans-serif;
+
+        background:
+            radial-gradient(
+                circle at top left,
+                #ffdce9,
+                transparent 35%
+            ),
+
+            radial-gradient(
+                circle at bottom right,
+                #ddd7ff,
+                transparent 35%
+            ),
+
+            linear-gradient(
+                135deg,
+                #fff7fa,
+                #f7f4ff
+            );
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 25px 15px;
+
+        color: #44343b;
+
+        overflow-x: hidden;
+
+        transition:
+            opacity 0.7s ease;
+    }
+
+
+    body.fadeOut {
+        opacity: 0;
+    }
+
+
+    /* =========================
+       FLOATING HEARTS
+    ========================== */
+
+    .heart {
+
+        position: fixed;
+
+        bottom: -40px;
+
+        font-size: 24px;
+
+        opacity: 0;
+
+        pointer-events: none;
+
+        animation:
+            floatUp 8s linear infinite;
+
+        z-index: 0;
+    }
+
+
+    .heart:nth-child(1) {
+        left: 8%;
+        animation-delay: 0s;
+    }
+
+
+    .heart:nth-child(2) {
+        left: 30%;
+        animation-delay: 3s;
+    }
+
+
+    .heart:nth-child(3) {
+        right: 25%;
+        animation-delay: 5s;
+    }
+
+
+    .heart:nth-child(4) {
+        right: 8%;
+        animation-delay: 1s;
+    }
+
+
+    @keyframes floatUp {
+
+        0% {
+
+            transform:
+                translateY(0)
+                rotate(0);
+
+            opacity: 0;
+        }
+
+
+        15% {
+            opacity: 0.35;
+        }
+
+
+        100% {
+
+            transform:
+                translateY(-110vh)
+                rotate(25deg);
+
+            opacity: 0;
+        }
+
+    }
+
+
+    /* =========================
+       MAIN CONTAINER
+    ========================== */
+
+    .container {
+
+        width: 100%;
+
+        max-width: 620px;
+
+        position: relative;
+
+        z-index: 2;
+    }
+
+
+    /* =========================
+       CARD
+    ========================== */
+
+    .agreementCard {
+
+        background:
+            rgba(
+                255,
+                255,
+                255,
+                0.9
+            );
+
+        backdrop-filter:
+            blur(15px);
+
+        -webkit-backdrop-filter:
+            blur(15px);
+
+        border:
+            1px solid
+            rgba(
+                255,
+                255,
+                255,
+                0.8
+            );
+
+        border-radius: 28px;
+
+        padding: 38px 32px;
+
+        box-shadow:
+            0 25px 70px
+            rgba(
+                90,
+                50,
+                70,
+                0.14
+            );
+
+        text-align: center;
+
+        animation:
+            appear 0.7s ease;
+    }
+
+
+    @keyframes appear {
+
+        from {
+
+            opacity: 0;
+
+            transform:
+                translateY(25px)
+                scale(0.97);
+        }
+
+
+        to {
+
+            opacity: 1;
+
+            transform:
+                translateY(0)
+                scale(1);
+        }
+
+    }
+
+
+    /* =========================
+       HEADER
+    ========================== */
+
+    .emoji {
+
+        font-size: 45px;
+
+        margin-bottom: 8px;
+
+        animation:
+            bounce 2s infinite;
+    }
+
+
+    @keyframes bounce {
+
+        0%,
+        100% {
+            transform:
+                translateY(0);
+        }
+
+
+        50% {
+            transform:
+                translateY(-5px);
+        }
+
+    }
+
+
+    h1 {
+
+        font-family:
+            "DM Serif Display",
+            serif;
+
+        font-size:
+            clamp(
+                34px,
+                8vw,
+                48px
+            );
+
+        color: #d74776;
+
+        margin-bottom: 8px;
+    }
+
+
+    .subtitle {
+
+        color: #92727f;
+
+        font-size: 14px;
+
+        margin-bottom: 28px;
+    }
+
+
+    /* =========================
+       AGREEMENT TEXT
+    ========================== */
+
+    .agreementText {
+
+        font-size: 16px;
+
+        line-height: 1.8;
+
+        color: #523e47;
+    }
+
+
+    .nameInput {
+
+        width:
+            min(
+                100%,
+                390px
+            );
+
+        border: none;
+
+        border-bottom:
+            2px solid
+            #ef9bb7;
+
+        background:
+            #fff7fa;
+
+        border-radius:
+            10px 10px 0 0;
+
+        padding:
+            13px 15px;
+
+        text-align: center;
+
+        outline: none;
+
+        font-family:
+            "Poppins",
+            sans-serif;
+
+        font-size: 17px;
+
+        color: #b52e5c;
+
+        transition:
+            0.3s ease;
+    }
+
+
+    .nameInput:focus {
+
+        border-bottom-color:
+            #d74776;
+
+        background:
+            #fff0f5;
+
+        box-shadow:
+            0 8px 20px
+            rgba(
+                215,
+                71,
+                118,
+                0.08
+            );
+    }
+
+
+    .nameInput::placeholder {
+        color: #c89baa;
+    }
+
+
+    /* =========================
+       FRIEND MESSAGE
+    ========================== */
+
+    .friendMessage {
+
+        margin-top: 25px;
+
+        padding:
+            17px 18px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #fff1f6,
+                #f5f1ff
+            );
+
+        border-radius: 16px;
+
+        color: #765866;
+
+        font-size: 13px;
+
+        line-height: 1.7;
+    }
+
+
+    /* =========================
+       RULES
+    ========================== */
+
+    .rules {
+
+        margin-top: 25px;
+
+        padding: 22px;
+
+        background:
+            #fff9fb;
+
+        border:
+            1px solid
+            #f5d6e1;
+
+        border-radius: 20px;
+
+        text-align: left;
+    }
+
+
+    .rules h3 {
+
+        text-align: center;
+
+        color: #d74776;
+
+        font-size: 18px;
+
+        margin-bottom: 15px;
+    }
+
+
+    .rule {
+
+        display: flex;
+
+        gap: 10px;
+
+        padding: 8px 0;
+
+        font-size: 14px;
+
+        color: #624852;
+    }
+
+
+    .ruleIcon {
+        flex-shrink: 0;
+    }
+
+
+    /* =========================
+       SIGNATURE
+    ========================== */
+
+    .signatureArea {
+
+        margin-top: 30px;
+
+        padding-top: 22px;
+
+        border-top:
+            1px dashed
+            #e5b7c6;
+    }
+
+
+    .smallText {
+
+        color: #a17d8c;
+
+        font-size: 12px;
+
+        margin-bottom: 5px;
+    }
+
+
+    .signName {
+
+        font-family:
+            "DM Serif Display",
+            serif;
+
+        font-size: 26px;
+
+        color: #bd466d;
+    }
+
+
+    /* =========================
+       PREVIEW NAME
+    ========================== */
+
+    .yourName {
+
+        margin-top: 22px;
+    }
+
+
+    .yourName strong {
+
+        font-size: 13px;
+
+        color: #704a58;
+    }
+
+
+    #previewName {
+
+        margin-top: 5px;
+
+        min-height: 36px;
+    }
+
+
+    /* =========================
+       BUTTON
+    ========================== */
+
+    #confirmAgreement {
+
+        width: 100%;
+
+        margin-top: 18px;
+
+        padding:
+            17px 20px;
+
+        border: none;
+
+        border-radius: 17px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #e84d7b,
+                #c92f61
+            );
+
+        color: white;
+
+        font-family:
+            "Poppins",
+            sans-serif;
+
+        font-size: 16px;
+
+        font-weight: 600;
+
+        cursor: pointer;
+
+        box-shadow:
+            0 12px 25px
+            rgba(
+                201,
+                47,
+                97,
+                0.25
+            );
+
+        transition:
+            0.25s ease;
+    }
+
+
+    #confirmAgreement:hover {
+
+        transform:
+            translateY(-2px);
+
+        box-shadow:
+            0 16px 30px
+            rgba(
+                201,
+                47,
+                97,
+                0.3
+            );
+    }
+
+
+    #confirmAgreement:active {
+
+        transform:
+            scale(0.98);
+    }
+
+
+    #confirmAgreement:disabled {
+
+        opacity: 0.7;
+
+        cursor:
+            not-allowed;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    .footer {
+
+        text-align: center;
+
+        margin-top: 13px;
+
+        font-size: 11px;
+
+        color: #a58b96;
+    }
+
+
+    /* =========================
+       SUCCESS SCREEN
+    ========================== */
+
+    .successMessage {
+
+        display: none;
+
+        position: fixed;
+
+        inset: 0;
+
+        background:
+            rgba(
+                255,
+                247,
+                250,
+                0.97
+            );
+
+        z-index: 10;
+
+        align-items: center;
+
+        justify-content: center;
+
+        padding: 25px;
+    }
+
+
+    .successBox {
+
+        max-width: 390px;
+
+        background: white;
+
+        padding:
+            35px 25px;
+
+        border-radius: 25px;
+
+        text-align: center;
+
+        box-shadow:
+            0 20px 60px
+            rgba(
+                90,
+                50,
+                70,
+                0.15
+            );
+
+        animation:
+            appear 0.5s ease;
+    }
+
+
+    .successEmoji {
+
+        font-size: 52px;
+
+        margin-bottom: 12px;
+    }
+
+
+    .successBox h2 {
+
+        color: #d74776;
+
+        margin-bottom: 8px;
+    }
+
+
+    .successBox p {
+
+        color: #765866;
+
+        font-size: 14px;
+
+        line-height: 1.6;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================== */
+
+    @media (max-width: 520px) {
+
+        body {
+            padding:
+                15px 10px;
+        }
+
+
+        .agreementCard {
+
+            padding:
+                28px 19px;
+
+            border-radius:
+                22px;
+        }
+
+
+        .agreementText {
+            font-size: 14px;
+        }
+
+
+        .rules {
+            padding: 18px;
+        }
+
+
+        .nameInput {
+            font-size: 16px;
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- Floating decorations -->
+
+<div class="heart">❤️</div>
+
+<div class="heart">💗</div>
+
+<div class="heart">✨</div>
+
+<div class="heart">💕</div>
+
+
+<div class="container">
+
+
+    <div class="agreementCard">
+
+
+        <div class="emoji">
+            📜
+        </div>
+
+
+        <h1>
+            Happiness Agreement
+        </h1>
+
+
+        <p class="subtitle">
+            A completely unofficial agreement between friends 😌
+        </p>
+
+
+        <!-- Main agreement -->
+
+        <p class="agreementText">
+
+            This agreement confirms that
+
+            <br><br>
+
+
+            <input
+                type="text"
+                id="girlName"
+                class="nameInput"
+                placeholder="Type your name here ❤️"
+                maxlength="30"
+                autocomplete="off"
+            >
+
+
+            <br><br>
+
+
+            agrees to stop missing her ex,
+            stop crying over him,
+            and start choosing her own happiness. 💗
+
+        </p>
+
+
+        <!-- Friend message -->
+
+        <div class="friendMessage">
+
+            <strong>
+                From your friend, Keshav:
+            </strong>
+
+            <br><br>
+
+            This isn't about forgetting everything
+            overnight. It's just a small reminder
+            that you deserve to smile, enjoy your
+            life, and not let one person decide
+            whether you're happy or sad. ❤️
+
+        </div>
+
+
+        <!-- Terms -->
+
+        <div class="rules">
+
+
+            <h3>
+                💌 Officially Unofficial Rules
+            </h3>
+
+
+            <div class="rule">
+
+                <span class="ruleIcon">
+                    🚫
+                </span>
+
+                <p>
+                    No unnecessary crying over the ex.
+                </p>
+
+            </div>
+
+
+            <div class="rule">
+
+                <span class="ruleIcon">
+                    😊
+                </span>
+
+                <p>
+                    Smiling is strongly encouraged.
+                </p>
+
+            </div>
+
+
+            <div class="rule">
+
+                <span class="ruleIcon">
+                    🌸
+                </span>
+
+                <p>
+                    Peace of mind comes first.
+                </p>
+
+            </div>
+
+
+            <div class="rule">
+
+                <span class="ruleIcon">
+                    😂
+                </span>
+
+                <p>
+                    More laughing, less overthinking.
+                </p>
+
+            </div>
+
+
+            <div class="rule">
+
+                <span class="ruleIcon">
+                    ✨
+                </span>
+
+                <p>
+                    Make new happy memories.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- Friend signature -->
+
+        <div class="signatureArea">
+
+            <p class="smallText">
+                Agreement witnessed by
+            </p>
+
+            <p class="signName">
+                Keshav 🤝
+            </p>
+
+        </div>
+
+
+        <!-- User signature -->
+
+        <div class="yourName">
+
+            <p>
+
+                <strong>
+                    Your Signature
+                </strong>
+
+            </p>
+
+
+            <p
+                id="previewName"
+                class="signName"
+            >
+                ____________
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Confirm button -->
+
+    <button
+        id="confirmAgreement"
+        type="button"
+    >
+
+        I Agree — No More Crying ❤️
+
+    </button>
+
+
+    <p class="footer">
+
+        Friendship-approved. Ex not required. 😌
+
+    </p>
+
+
+</div>
+
+
+<!-- Success screen -->
+
+<div
+    class="successMessage"
+    id="successMessage"
+>
+
+
+    <div class="successBox">
+
+
+        <div class="successEmoji">
+            🎉
+        </div>
+
+
+        <h2>
+            Agreement Accepted!
+        </h2>
+
+
+        <p>
+
+            Your agreement has been recorded. ❤️
+
+            <br><br>
+
+            Now go smile, enjoy your life,
+            and remember that you're stronger
+            than one bad chapter.
+
+        </p>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================== -->
+
+<script>
+
+
+    /* =========================
+       EMAILJS INITIALIZATION
+    ========================== */
+
+    emailjs.init({
+
+        publicKey:
+            "niOuxHNg0jG78t7wn"
+
+    });
+
+
+    /* =========================
+       GET ELEMENTS
+    ========================== */
+
+    const input =
+        document.getElementById(
+            "girlName"
+        );
+
+
+    const previewName =
+        document.getElementById(
+            "previewName"
+        );
+
+
+    const confirmButton =
+        document.getElementById(
+            "confirmAgreement"
+        );
+
+
+    const successMessage =
+        document.getElementById(
+            "successMessage"
+        );
+
+
+    /* =========================
+       LIVE NAME PREVIEW
+    ========================== */
+
+    input.addEventListener(
+        "input",
+        function () {
+
+            const name =
+                input.value.trim();
+
+
+            previewName.textContent =
+                name ||
+                "____________";
+
+        }
+    );
+
+
+    /* =========================
+       CONFIRM AGREEMENT
+    ========================== */
+
+    confirmButton.addEventListener(
+        "click",
+        async function () {
+
+
+            /* Get entered name */
+
+            const name =
+                input.value.trim();
+
+
+            /* =========================
+               VALIDATION
+            ========================== */
+
+            if (!name) {
+
+                alert(
+                    "Please enter your name ❤️"
+                );
+
+                input.focus();
+
+                return;
+
+            }
+
+
+            /* =========================
+               DISABLE BUTTON
+            ========================== */
+
+            confirmButton.disabled =
+                true;
+
+
+            confirmButton.textContent =
+                "Recording Agreement... 💌";
+
+
+            /* =========================
+               EXACT AGREEMENT TEXT
+            ========================== */
+
+            const agreementText =
+                "I agree to stop unnecessarily " +
+                "missing my ex, stop crying over him, " +
+                "choose my own happiness, smile more, " +
+                "overthink less, and make happy memories.";
+
+
+            /* =========================
+               SIGNING TIME
+            ========================== */
+
+            const signedAt =
+                new Date().toLocaleString(
+                    "en-IN",
+                    {
+                        dateStyle: "full",
+                        timeStyle: "medium"
+                    }
+                );
+
+
+            /* =========================
+               SEND TO EMAILJS
+            ========================== */
+
+            try {
+
+
+                await emailjs.send(
+
+                    "service_syvn8ol",
+
+                    "template_3nje86y",
+
+                    {
+
+                        signer_name:
+                            name,
+
+                        agreement_title:
+                            "Happiness Agreement",
+
+                        agreement_status:
+                            "Accepted",
+
+                        signed_at:
+                            signedAt,
+
+                        witnessed_by:
+                            "Keshav",
+
+                        agreement_text:
+                            agreementText
+
+                    }
+
+                );
+
+
+                /* =========================
+                   SAVE LOCALLY
+                ========================== */
+
+                localStorage.setItem(
+                    "girlName",
+                    name
+                );
+
+
+                localStorage.setItem(
+                    "agreementSigned",
+                    "true"
+                );
+
+
+                localStorage.setItem(
+                    "agreementSignedAt",
+                    signedAt
+                );
+
+
+                /* =========================
+                   SHOW SUCCESS
+                ========================== */
+
+                successMessage.style.display =
+                    "flex";
+
+
+                confirmButton.textContent =
+                    "Agreement Recorded ❤️";
+
+
+                /* =========================
+                   GO TO FINAL PAGE
+                ========================== */
+
+                setTimeout(
+                    function () {
+
+                        document.body.classList.add(
+                            "fadeOut"
+                        );
+
+                    },
+                    1200
+                );
+
+
+                setTimeout(
+                    function () {
+
+                        window.location.href =
+                            "pg1.html";
+
+                    },
+                    1900
+                );
+
+
+            } catch (error) {
+
+
+                /* =========================
+                   EMAILJS ERROR
+                ========================== */
+
+                console.error(
+                    "EmailJS Error:",
+                    error
+                );
+
+
+                confirmButton.disabled =
+                    false;
+
+
+                confirmButton.textContent =
+                    "I Agree — No More Crying ❤️";
+
+
+                alert(
+                    "The agreement could not be recorded. Please check your internet connection and try again. ❤️"
+                );
+
+            }
+
+        }
+    );
+
+
+</script>
+```
+
+</body>
+
+</html>
